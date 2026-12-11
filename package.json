@@ -1,11 +1,8 @@
 {
-  "name": "img2color-node",
-  "version": "1.0.0",
+  "name": "img2color",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
-  "engines": {
-    "node": "26.x"
-  },
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js"
