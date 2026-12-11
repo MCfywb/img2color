@@ -1,6 +1,6 @@
 # Img2color
 
-本项目使用go作为基础，具有较高的性能
+本项目使用 Node.js 实现
 
 支持vercel与服务器部署
 
@@ -16,19 +16,21 @@
 
 5. 国内访问需绑定自定义域名
 
+`/api` 由 `api/index.js` 自动映射，无需额外路由配置；Node.js 运行时版本需在 Vercel 项目设置中选择（`package.json` 的 `engines.node` 为 `26.x`）。
+
 ## 服务器部署
 
-需要go环境
+需要 Node.js 环境（`engines.node` 为 `26.x`）
 
 1. 安装依赖
 ```bash
-go mod tidy
+npm ci
 ```
 2. 运行
+```bash
+node server.js
 ```
-go run /api/img2color.go
-```
-此处不赘述守护进程。
+默认监听 `PORT`（未设置时为 3000）。此处不赘述守护进程。
 
 ## 使用
 
@@ -37,6 +39,8 @@ go run /api/img2color.go
 部署后只需要 域名/api 访问
 
 必填参数img: url
+
+支持的图片格式：由 `sharp` 解码，JPEG、PNG、GIF、WebP、AVIF、TIFF、SVG 等均可；BMP 等 `sharp` 不支持的格式会返回 500。
 
 .env文件配置说明
 

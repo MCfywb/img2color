@@ -1,12 +1,9 @@
-# Compiled Object files, Static and Dynamic libs (Shared Objects)
-*.o
-*.a
-*.so
-
-# Folders
-_obj/
-_test/
-
 # IDE
 .idea/
 .vscode/
+
+# Node.js
+node_modules/
+.vercel/
+coverage/
+.env
